@@ -1,0 +1,9 @@
+# Per-task budgets (HARNESS_README.md section 7.1).
+# These equal the harness defaults; they are written out so they are visible
+# and easy to tune. Lower them for quick local runs.
+
+evaluation:
+  timeout_seconds: 300     # max seconds for a single run_command
+  max_tool_calls: 100      # submit_patch and get_status do not count
+  max_time_minutes: 60     # wall-clock time inside the agent loop
+  max_turns: 500           # max LLM turns
