@@ -1,6 +1,8 @@
 # Read-only investigator, exposed to the root agent as an AgentTool.
 # Its file reads stay in its own context, keeping the root agent's
 # 32k-token window small (HARNESS_README.md section 10.4).
+# !include paths are relative to THIS file's folder (as in the official
+# sample_submission), hence the ../ prefix.
 
 name: code_analyzer
 model: gemma-4-31b-it-qat-w4a16-ct
@@ -10,7 +12,7 @@ description: >-
   code path works, or which code raises a given error. It searches and reads
   the code and returns a short report with file paths, line numbers and the
   key snippets. It never modifies files.
-instruction: !include prompts/code_analyzer.md
+instruction: !include ../prompts/code_analyzer.md
 
 tools:
   - run_command
@@ -19,4 +21,4 @@ tools:
   - get_code_neighbors
   - get_code_subgraph
 
-generate_content_config: !include configs/sampling.yaml
+generate_content_config: !include ../configs/sampling.yaml
