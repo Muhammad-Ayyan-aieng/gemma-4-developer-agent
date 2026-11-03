@@ -1,14 +1,15 @@
-# Generation settings shared by all agents (loaded via !include).
+# Generation settings for the root agent (loaded via !include).
+# KEEP IN SYNC with sub_agents/configs/sampling.yaml (the build script checks).
+#
 # Limits: HARNESS_README.md section 2.4. Thinking setup follows the README's
 # vLLM tip: use include_thoughts + thinking_budget, not thinking_level.
-#
-# Values match the official sample_submission (temperature 0.2, top_p 0.95)
-# so our baseline differs from the hosts' only in prompts and agent layout.
-# Tune later with experiments.
+# temperature/top_p match the official sample_submission.
+# thinking_budget is lowered from the sample's 4096 to 2048 because each task
+# has only a few minutes (12h total limit); long thinking eats that time.
 
 temperature: 0.2
 top_p: 0.95
 max_output_tokens: 16384
 thinking_config:
   include_thoughts: true
-  thinking_budget: 4096
+  thinking_budget: 2048
