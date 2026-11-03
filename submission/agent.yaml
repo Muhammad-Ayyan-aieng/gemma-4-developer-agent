@@ -1,0 +1,29 @@
+# Root agent: the developer that reads, edits, tests and submits a patch.
+# Schema source: HARNESS_README.md sections 2.2-2.4 (fields, !include, agent_tool)
+# and section 6 (built-in tool names).
+#
+# Paths in !include and config_path are relative to the submission root.
+# All agents must declare the same base model (single-model rule, section 3.2).
+
+name: developer_agent
+model: gemma-4-31b-it-qat-w4a16-ct
+description: >-
+  Software engineer agent that resolves issues in Python repositories,
+  verifies the change, and submits a patch.
+instruction: !include prompts/system.md
+
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+  - agent_tool:
+      config_path: sub_agents/code_analyzer.yaml
+      skip_summarization: true
+  - agent_tool:
+      config_path: sub_agents/test_analyzer.yaml
+      skip_summarization: true
+
+generate_content_config: !include configs/sampling.yaml
