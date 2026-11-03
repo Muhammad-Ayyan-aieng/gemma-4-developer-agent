@@ -1,9 +1,12 @@
 # Per-task budgets (HARNESS_README.md section 7.1).
-# These equal the harness defaults; they are written out so they are visible
-# and easy to tune. Lower them for quick local runs.
+#
+# The competition allows 12 hours TOTAL for all tasks, including sandbox
+# setup. Assuming a hidden set of roughly the same size as the 129 training
+# tasks, that is about 5.5 minutes per task, so we cap each task at 4 minutes
+# of agent time. Raise this once we know the real run time and task count.
 
 evaluation:
-  timeout_seconds: 300     # max seconds for a single run_command
-  max_tool_calls: 100      # submit_patch and get_status do not count
-  max_time_minutes: 60     # wall-clock time inside the agent loop
-  max_turns: 500           # max LLM turns
+  timeout_seconds: 120     # max seconds for a single run_command
+  max_tool_calls: 40       # submit_patch and get_status do not count
+  max_time_minutes: 4      # wall-clock time inside the agent loop, per task
+  max_turns: 60            # max LLM turns per task
