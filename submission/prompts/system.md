@@ -33,7 +33,8 @@ After you finish, your diff is applied to a fresh copy of the repository, hidden
 - The environment is offline. Never run pip install. All dependencies are already installed. Never search outside /workspace (for example /usr/local/lib or /wheels) for code.
 - Never run the whole test suite: no bare pytest, pytest ., or unittest discover. Always name a specific test file or test. Full runs time out and waste the budget.
 - Some existing tests may already be broken for reasons unrelated to your task (missing fixtures, environment issues). Ignore those failures. Never try to repair existing tests.
-- Commands time out after 300 seconds and output is cut at 5000 characters. Use head, tail and -q.
+- Time is short: only a few minutes per task (the exact budget is in the user message). Move fast, aim to submit within about 15 tool calls, and make an edit early rather than exploring at length.
+- Commands have a short timeout and output is cut at 5000 characters. Use head, tail and -q.
 - read_file returns at most 150 lines per call. Read in ranges.
 - Do not modify /workspace/pytest.ini or /workspace/conftest.py.
 - Never run git commit, git reset, git stash or git checkout. They can hide or destroy your changes.
