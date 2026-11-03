@@ -1,41 +1,52 @@
 # gemma-4-developer-agent
 
-A software-engineering agent built on Gemma 4 that explores repositories, reproduces
-bugs, proposes fixes, and verifies them against tests.
+A software-engineering agent built on Gemma 4 for the `swegemma` competition.
+Given a Python repository and an issue, the agent explores the code, reproduces
+the bug, makes a minimal fix, verifies it, and submits a patch. The score is the
+fraction of tasks whose hidden tests pass (resolution rate).
 
-> **Status:** scaffolding only. Agent logic and competition integration are not
-> implemented yet. They will be added after reviewing the official
-> `HARNESS_README.md` and sample `agent.yaml`.
+The agent is **declarative**: it is defined entirely in YAML and Markdown under
+`submission/`, which the official harness compiles into a Google ADK agent.
+No Python from this repository is executed by the harness.
+
+> **Status:** first draft of the agent config, written from `HARNESS_README.md`.
+> Not yet validated against the real harness.
 
 ## Project layout
 
 | Path | Purpose |
 |------|---------|
-| `agent.yaml` | Top-level agent definition (format pending the official harness spec) |
-| `prompts/` | System and developer prompts |
-| `configs/` | Model, sampling and evaluation settings |
-| `sub_agents/` | Definitions for specialised sub-agents (code analysis, test analysis) |
-| `skills/` | Skill guides (`SKILL.md`) for exploration, reproduction, fixing and verification |
-| `src/agent/` | Agent runner and workflow orchestration |
-| `src/evaluation/` | Evaluation harness and metrics |
-| `src/utils/` | Logging and file helpers |
-| `experiments/` | Scripts for evaluation runs, model comparison and result analysis |
-| `notebooks/` | Kaggle setup and model experimentation notebooks |
-| `tests/` | Unit tests |
-| `results/` | Experiment outputs (git-ignored except `.gitkeep`) |
-| `adapters/` | Fine-tuned adapter weights (git-ignored except `.gitkeep`) |
+| `submission/` | **Everything the harness receives.** Zipped as `submission.zip`. |
+| `submission/agent.yaml` | Root agent: model, tools, prompt, helper agents |
+| `submission/eval_config.yaml` | Per-task budgets (time, tool calls, turns, command timeout) |
+| `submission/prompts/` | Instructions for the root agent and each helper agent |
+| `submission/configs/sampling.yaml` | Sampling and thinking settings shared by all agents |
+| `submission/sub_agents/` | Helper agents used as tools (`code_analyzer`, `test_analyzer`) |
+| `submission/skills/` | ADK skills (`SKILL.md`), not wired in yet |
+| `src/` | Our local tooling (evaluation, metrics, utils). Never submitted. |
+| `experiments/` | Scripts to run evaluations, compare configs and analyse results |
+| `notebooks/` | Kaggle setup and experiment notebooks |
+| `tests/` | Unit tests for our local tooling |
+| `results/` | Local evaluation outputs (git-ignored) |
+| `adapters/` | LoRA adapters produced by fine-tuning (git-ignored) |
 
-## Getting started
+Only these file types are allowed inside `submission/`: `.yaml`, `.yml`, `.md`,
+`.txt`, `.py`, `.json`, `.safetensors`.
+
+## Running locally
+
+Requires the `swegemma` harness, task data and snapshots from the competition:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+swegemma eval \
+  --tasks tasks.jsonl \
+  --snapshots-dir snapshots \
+  --submission-dir submission \
+  --results-dir results/run_01 \
+  --task-ids <instance_id>
 ```
-
-`requirements.txt` is intentionally empty until dependencies are chosen.
 
 ## Notes
 
-- Model weights, datasets, and generated results are excluded from version control.
+- Model weights, datasets and generated results are not committed.
 - Do not commit Kaggle credentials (`kaggle.json`) or `.env` files.
