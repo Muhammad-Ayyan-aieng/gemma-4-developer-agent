@@ -1,0 +1,105 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Testing / tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+.jupyter/
+
+# ---------- Secrets / credentials ----------
+.env
+.env.*
+!.env.example
+kaggle.json
+.kaggle/
+*.pem
+*.key
+credentials*.json
+service_account*.json
+
+# ---------- Kaggle experiments ----------
+/kaggle/
+/input/
+/working/
+/output/
+submission*.csv
+submission*.zip
+wandb/
+mlruns/
+runs/
+lightning_logs/
+outputs/
+logs/
+*.log
+
+# ---------- Model weights & large artifacts ----------
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.ggml
+*.onnx
+*.h5
+*.keras
+*.msgpack
+*.tflite
+*.npz
+checkpoints/
+models/
+weights/
+hf_cache/
+.cache/
+
+# ---------- Datasets ----------
+data/
+datasets/
+*.parquet
+*.arrow
+*.tar
+*.tar.gz
+*.zip
+
+# ---------- Generated dirs (keep folder, ignore contents) ----------
+results/*
+!results/.gitkeep
+adapters/*
+!adapters/.gitkeep
+
+# ---------- OS / editors ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
