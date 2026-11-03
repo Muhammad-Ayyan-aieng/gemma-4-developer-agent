@@ -103,3 +103,6 @@ desktop.ini
 .idea/
 .vscode/
 *.swp
+
+# ---------- Build output ----------
+dist/
