@@ -2,12 +2,12 @@
 # Limits: HARNESS_README.md section 2.4. Thinking setup follows the README's
 # vLLM tip: use include_thoughts + thinking_budget, not thinking_level.
 #
-# temperature/top_p/top_k are Gemma's commonly recommended defaults —
-# a starting point to tune with experiments, not a measured optimum.
+# Values match the official sample_submission (temperature 0.2, top_p 0.95)
+# so our baseline differs from the hosts' only in prompts and agent layout.
+# Tune later with experiments.
 
-temperature: 1.0
+temperature: 0.2
 top_p: 0.95
-top_k: 64
 max_output_tokens: 16384
 thinking_config:
   include_thoughts: true
