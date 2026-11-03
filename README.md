@@ -9,8 +9,8 @@ The agent is **declarative**: it is defined entirely in YAML and Markdown under
 `submission/`, which the official harness compiles into a Google ADK agent.
 No Python from this repository is executed by the harness.
 
-> **Status:** first draft of the agent config, written from `HARNESS_README.md`.
-> Not yet validated against the real harness.
+> **Status:** baseline agent config, aligned with the official
+> `sample_submission`. Not yet scored on the leaderboard.
 
 ## Project layout
 
@@ -21,8 +21,9 @@ No Python from this repository is executed by the harness.
 | `submission/eval_config.yaml` | Per-task budgets (time, tool calls, turns, command timeout) |
 | `submission/prompts/` | Instructions for the root agent and each helper agent |
 | `submission/configs/sampling.yaml` | Sampling and thinking settings shared by all agents |
-| `submission/sub_agents/` | Helper agents used as tools (`code_analyzer`, `test_analyzer`) |
+| `submission/sub_agents/` | Helper agents used as tools (`code_analyzer`, `test_analyzer`), with their own prompts and sampling copy (`!include` cannot use `../`) |
 | `submission/skills/` | ADK skills (`SKILL.md`), not wired in yet |
+| `scripts/build_submission.py` | Validates `submission/` and builds `dist/submission.zip` |
 | `src/` | Our local tooling (evaluation, metrics, utils). Never submitted. |
 | `experiments/` | Scripts to run evaluations, compare configs and analyse results |
 | `notebooks/` | Kaggle setup and experiment notebooks |
@@ -33,9 +34,22 @@ No Python from this repository is executed by the harness.
 Only these file types are allowed inside `submission/`: `.yaml`, `.yml`, `.md`,
 `.txt`, `.py`, `.json`, `.safetensors`.
 
+## Building the submission
+
+```bash
+pip install -r requirements.txt
+python scripts/build_submission.py
+```
+
+This checks `submission/` against the competition rules (file types, `!include`
+paths, single model, tool names, generation limits) and writes
+`dist/submission.zip` with `agent.yaml` at its root. Empty placeholder files are
+left out. Upload the zip on the competition page.
+
 ## Running locally
 
-Requires the `swegemma` harness, task data and snapshots from the competition:
+Requires the `swegemma` harness (not publicly installed on Kaggle), task data
+and snapshots from the competition:
 
 ```bash
 swegemma eval \
