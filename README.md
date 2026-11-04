@@ -50,6 +50,20 @@ paths, single model, tool names, generation limits) and writes
 `dist/submission.zip` with `agent.yaml` at its root. Empty placeholder files are
 left out. Upload the zip on the competition page.
 
+## Testing on Kaggle
+
+`notebooks/evaluate_agent.ipynb` runs our agent on a few practice tasks and
+reports, per task, whether it was resolved, timed out or never submitted.
+
+1. Build the zip: `python scripts/build_submission.py`.
+2. On Kaggle, create a **private dataset** and upload `dist/submission.zip`.
+   For later versions, use *New Version* on the same dataset.
+3. Import `notebooks/evaluate_agent.ipynb` (File → Import Notebook), attach the
+   competition, the `metric/gemma-4-developer-agent-wheelhouse` dataset, the
+   Gemma 4 model variant and your dataset, pick a GPU, and *Run All*.
+4. Change the **Settings** cell (model, thinking budget, time limit, …) to
+   compare variants on the same tasks without editing `submission/`.
+
 ## Running locally
 
 Requires the `swegemma` harness (not publicly installed on Kaggle), task data
