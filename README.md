@@ -10,7 +10,11 @@ The agent is **declarative**: it is defined entirely in YAML and Markdown under
 No Python from this repository is executed by the harness.
 
 > **Status:** baseline agent config, aligned with the official
-> `sample_submission`. Not yet scored on the leaderboard.
+> `sample_submission`.
+>
+> | Submission | Config | Public score |
+> |---|---|---|
+> | v1 baseline | 31B, 4 min / 40 tool calls per task, thinking 2048 | 0.08 |
 
 ## Project layout
 
