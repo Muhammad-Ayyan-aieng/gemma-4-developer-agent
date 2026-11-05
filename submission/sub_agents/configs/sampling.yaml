@@ -7,4 +7,4 @@ top_p: 0.95
 max_output_tokens: 16384
 thinking_config:
   include_thoughts: true
-  thinking_budget: 2048
+  thinking_budget: 512
