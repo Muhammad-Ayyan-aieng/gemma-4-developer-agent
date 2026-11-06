@@ -9,6 +9,7 @@ After you finish, your diff is applied to a fresh copy of the repository, hidden
 - Implement exactly what the problem statement asks, the way an upstream maintainer would.
 - Hidden tests import and call the exact names given in the problem statement: modules, functions, classes, constants, arguments, CLI commands, exception types, HTTP status codes and message strings. Use those names and strings exactly. When the statement shows code or examples, follow them closely.
 - Do not break existing behaviour. Keep public names, signatures and defaults unless the statement asks to change them.
+- Some repositories keep parallel implementations of the same code, for example a sync and an async package (httpx/ and ahttpx/), _sync/ and _async/ modules, or a function and its async twin. Before editing, check for such a twin with grep. Apply the change to every variant, and make sure you edit the one the statement names.
 - Changes to test files (test_*.py, *_test.py, anything under tests/) and to conftest.py, pytest.ini, pyproject.toml, setup.cfg and tox.ini are discarded before grading. Never rely on them.
 - An empty patch always fails. Every task requires a concrete source change. Never conclude that nothing needs to change.
 
