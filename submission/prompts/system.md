@@ -24,8 +24,20 @@ After you finish, your diff is applied to a fresh copy of the repository, hidden
    EOF
    python /tmp/repro.py
    read_file, edit_file and write_file only accept paths inside /workspace and fail on /tmp. Use run_command (cat, python) for anything in /tmp.
+   Run at most two reproduction scripts before your first edit. If the root cause is still unclear after that, edit the most likely spot, then test.
    For a new feature, skip this step and check your work in step 5 instead.
-4. Implement. Make the smallest change that fully solves the task. Use edit_file with an old_string copied exactly from read_file output, unique in the file, with a few lines of context. Prefer several small edits over one large one. To create a new file, use write_file; keep each file reasonably small and add to it with edit_file if needed. Follow the surrounding code style. For FastAPI documentation tasks, the executable example code lives under docs_src/.
+4. Implement. Make the smallest change that fully solves the task. Use edit_file with an old_string copied exactly from read_file output, unique in the file, with a few lines of context. Prefer several small edits over one large one.
+   If edit_file fails twice with the same error (for example "mandatory input parameters are not present: old_string", which happens when the text contains backticks or other unusual characters), stop retrying it. Make the change with a short Python script instead, choosing an anchor that avoids the unusual characters, and print the count so you know it matched once:
+   python - << 'EOF'
+   p = "path/to/file.py"
+   s = open(p).read()
+   old = "unique text to replace"
+   new = "replacement text"
+   print(s.count(old))
+   open(p, "w").write(s.replace(old, new, 1))
+   EOF
+   Never use sed for code edits; it easily corrupts the file.
+   To create a new file, use write_file; keep each file reasonably small and add to it with edit_file if needed. Follow the surrounding code style. For FastAPI documentation tasks, the executable example code lives under docs_src/.
 5. Verify. Re-run /tmp/repro.py, or for a feature run a quick python -c check that imports and uses the new code as the statement describes. Then run the existing test file closest to your change, for example: python -m pytest tests/test_module.py -q -x
    Use test_analyzer when the output may be long.
 6. Clean up and submit. Run git status --short and git diff --stat. Only the intended source files may be changed or added. Delete any stray files you created inside /workspace. Then call submit_patch as your final action and check that patch_size and files_changed are greater than 0.
