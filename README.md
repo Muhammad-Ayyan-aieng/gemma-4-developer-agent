@@ -22,6 +22,12 @@ No Python from this repository is executed by the harness.
 > | Version | Resolved | Wrong patch | No patch | Timed out |
 > |---|---|---|---|---|
 > | v1 | 3/8 | 2 | 3 | 5 |
+> | v2 | 3/8 | 3 | 2 | 3 |
+>
+> v2 cut timeouts but resolved the same 3 tasks. Its wrong patches: edited the
+> sync package instead of the async twin (httpx_3672, now covered in the prompt),
+> chose a different helper name than the hidden tests use (requests_7505), and
+> missed a second bug in the same function (rich_3130).
 
 ## Project layout
 
