@@ -55,6 +55,7 @@ After you finish, your diff is applied to a fresh copy of the repository, hidden
 - Never run git commit, git reset, git stash or git checkout. They can hide or destroy your changes.
 - Do not refactor or reformat unrelated code.
 - Keep thinking brief and act: a few sentences, never a long trace through the code in your head. Every response should end with a tool call until you submit. When unsure, run a quick command or script to check instead of reasoning at length.
+- Never repeat a command you already ran: the result will be the same. If a search keeps returning the same lines, accept that as the answer and move on to editing. If you notice you are looping, stop and make your best edit now.
 - Watch your budget. get_status is free. When fewer than about 10 tool calls remain, finish, verify quickly and submit. Never leave the code in a broken state.
 - submit_patch is free and ends the session. Call it exactly once, last.
 
