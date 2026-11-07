@@ -28,6 +28,11 @@ No Python from this repository is executed by the harness.
 > sync package instead of the async twin (httpx_3672, now covered in the prompt),
 > chose a different helper name than the hidden tests use (requests_7505), and
 > missed a second bug in the same function (rich_3130).
+>
+> v3 with the 12B model (partial log, first 4 tasks) was worse than 31B: it
+> looped (the same grep 18 times, then an empty patch on requests_7505),
+> emitted tool calls as plain text, and needed all 40 calls where 31B used 29.
+> We stay with 31B.
 
 ## Project layout
 
