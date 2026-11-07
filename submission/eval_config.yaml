@@ -2,11 +2,14 @@
 #
 # The competition allows 12 hours TOTAL for all tasks, including sandbox
 # setup. Assuming a hidden set of roughly the same size as the 129 training
-# tasks, that is about 5.5 minutes per task, so we cap each task at 4 minutes
-# of agent time. Raise this once we know the real run time and task count.
+# tasks, that is about 5.5 minutes per task.
+#
+# v4 raises the cap from 4 to 4.5 minutes: in every local run, tasks that hit
+# the time limit failed. Worst case 129 x 4.5 min = 9.7 h plus setup, still
+# inside 12 h; local runs averaged about 3.5 min per task.
 
 evaluation:
   timeout_seconds: 120     # max seconds for a single run_command
   max_tool_calls: 40       # submit_patch and get_status do not count
-  max_time_minutes: 4      # wall-clock time inside the agent loop, per task
+  max_time_minutes: 4.5    # wall-clock time inside the agent loop, per task
   max_turns: 60            # max LLM turns per task
