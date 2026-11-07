@@ -15,7 +15,7 @@ No Python from this repository is executed by the harness.
 > | Submission | Config | Public score |
 > |---|---|---|
 > | v1 baseline | 31B, 4 min / 40 tool calls per task, thinking 2048 | 0.08 |
-> | v2 | thinking 512, prompt fixes (/tmp scripts, src layout, earlier edits), helpers no longer end the turn | — |
+> | v2 | thinking 512, prompt fixes (/tmp scripts, src layout, earlier edits, sync/async twins), helpers no longer end the turn | 0.12 |
 >
 > Local runs (`notebooks/evaluate_agent.ipynb`, L4 x4, same 8 tasks, seed 0):
 >
