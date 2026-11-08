@@ -28,6 +28,12 @@ No Python from this repository is executed by the harness.
 > |---|---|---|---|---|
 > | v1 | 3/8 | 2 | 3 | 5 |
 > | v2 | 3/8 | 3 | 2 | 3 |
+> | v4 + temperature 1.0 | 3/8 | 3 | 2 | 5 |
+>
+> Temperature 1.0 did not help: more timeouts despite 4.5 minutes, deeper
+> wandering on hard tasks, and stray tokens in thoughts. We keep 0.2. The same
+> three easy tasks are solved in every run, so this 8-task set no longer
+> separates versions; later local tests should use other seeds.
 >
 > v2 cut timeouts but resolved the same 3 tasks. Its wrong patches: edited the
 > sync package instead of the async twin (httpx_3672, now covered in the prompt),
