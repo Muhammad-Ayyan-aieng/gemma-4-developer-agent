@@ -7,9 +7,10 @@
 # - config_path is relative to the submission root.
 # All agents must declare the same base model (single-model rule, section 3.2).
 #
-# skip_summarization is false: with true, a helper's answer ended the root
-# agent's turn and the harness had to re-prompt it ("Please continue your
-# work..."), costing a model call each time.
+# v5: no helper agents. Local logs showed each code_analyzer/test_analyzer
+# call took 20-70 seconds, too costly with a 2-minute task budget; the root
+# agent runs grep and pytest itself in a second or two. The helper configs
+# stay in sub_agents/ (unreferenced) so they can be re-enabled later.
 
 name: developer_agent
 model: gemma-4-31b-it-qat-w4a16-ct
@@ -28,11 +29,5 @@ tools:
   - search_similar_code
   - get_code_neighbors
   - get_code_subgraph
-  - agent_tool:
-      config_path: sub_agents/code_analyzer.yaml
-      skip_summarization: false
-  - agent_tool:
-      config_path: sub_agents/test_analyzer.yaml
-      skip_summarization: false
 
 generate_content_config: !include configs/sampling.yaml
