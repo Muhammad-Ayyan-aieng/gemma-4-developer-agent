@@ -17,6 +17,7 @@ No Python from this repository is executed by the harness.
 > | v1 baseline | 31B, 4 min / 40 tool calls per task, thinking 2048 | 0.08 |
 > | v2 | thinking 512, prompt fixes (/tmp scripts, src layout, earlier edits, sync/async twins), helpers no longer end the turn | 0.12 |
 > | v3 | v2 + edit_file fallback, at most 2 repro scripts before editing, never repeat a command | 0.10 |
+> | v4 | v3 + 4.5 minutes per task | 0.10 |
 >
 > With roughly 100 hidden tasks and a score near 0.1, one submission has a
 > standard error of about 0.03, so differences below ~0.05 between versions
