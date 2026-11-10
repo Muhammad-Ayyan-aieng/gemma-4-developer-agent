@@ -106,3 +106,6 @@ desktop.ini
 
 # ---------- Build output ----------
 dist/
+
+# Raw downloads from Kaggle (organizers files, notebooks)
+sample data/
