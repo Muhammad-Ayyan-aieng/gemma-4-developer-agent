@@ -19,6 +19,7 @@ No Python from this repository is executed by the harness.
 > | v3 | v2 + edit_file fallback, at most 2 repro scripts before editing, never repeat a command | 0.10 |
 > | v4 | v3 + 4.5 minutes per task | 0.10 |
 > | v5 | 2 minutes and 20 tool calls per task, no helper agents | 0.05 |
+> | v6 | organizers' sample_submission as their notebook submits it (12B, 1 min, 10 calls) | 0.00 |
 >
 > v5 rules out the idea that long per-task limits cost points by exhausting
 > the 12-hour total: halving the time halved the score. About 4 minutes per
@@ -36,6 +37,7 @@ No Python from this repository is executed by the harness.
 > | v2 | 3/8 | 3 | 2 | 3 |
 > | v4 + temperature 1.0 | 3/8 | 3 | 2 | 5 |
 > | organizers' baseline (12B, 1 min, 10 calls) | 0/8 | 0 | 8 | 7 |
+> | v4, new tasks (seed 1) | 2/8 | 4 | 2 | 4 |
 >
 > The organizers' baseline never made an edit within 1 minute, so our design is
 > clearly stronger. After v5, `submission/` was restored to the v4 state.
