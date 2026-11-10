@@ -1,0 +1,23 @@
+# Organizers' sample_submission, built the way their Getting Started notebook
+# submits it: model switched to 12B and the dummy 31B LoRA adapters removed.
+# Only change for our validator: the sub-agent's prompt and sampling files are
+# copied under sub_agents/ instead of included with ../ (same content).
+# Used once as a calibration submission (v6).
+
+name: swe_baseline_agent
+model: gemma-4-12b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+tools:
+  - run_command
+  - read_file
+  - edit_file
+  - write_file
+  - get_status
+  - submit_patch
+  - get_code_neighbors
+  - search_similar_code
+  - get_code_subgraph
+  - agent_tool:
+      config_path: sub_agents/code_analyzer.yaml
+      skip_summarization: true
+generate_content_config: !include configs/sampling.yaml
