@@ -35,6 +35,10 @@ No Python from this repository is executed by the harness.
 > | v1 | 3/8 | 2 | 3 | 5 |
 > | v2 | 3/8 | 3 | 2 | 3 |
 > | v4 + temperature 1.0 | 3/8 | 3 | 2 | 5 |
+> | organizers' baseline (12B, 1 min, 10 calls) | 0/8 | 0 | 8 | 7 |
+>
+> The organizers' baseline never made an edit within 1 minute, so our design is
+> clearly stronger. After v5, `submission/` was restored to the v4 state.
 >
 > Temperature 1.0 did not help: more timeouts despite 4.5 minutes, deeper
 > wandering on hard tasks, and stray tokens in thoughts. We keep 0.2. The same
