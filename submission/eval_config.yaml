@@ -4,14 +4,12 @@
 # setup. Assuming a hidden set of roughly the same size as the 129 training
 # tasks, that is about 5.5 minutes per task.
 #
-# v4 (4.5 min) scored 0.10, no better than 4 min, while copies of the
-# organizers' notebook (12B, 1 min, 10 calls) reportedly score about 0.18.
-# Likely cause: with long per-task limits the 12-hour total runs out before
-# every hidden task is attempted, and unattempted tasks count as failed.
-# v5 tests that: 2 minutes and 20 tool calls per task.
+# v4 raises the cap from 4 to 4.5 minutes: in every local run, tasks that hit
+# the time limit failed. Worst case 129 x 4.5 min = 9.7 h plus setup, still
+# inside 12 h; local runs averaged about 3.5 min per task.
 
 evaluation:
-  timeout_seconds: 60      # max seconds for a single run_command
-  max_tool_calls: 20       # submit_patch and get_status do not count
-  max_time_minutes: 2      # wall-clock time inside the agent loop, per task
+  timeout_seconds: 120     # max seconds for a single run_command
+  max_tool_calls: 40       # submit_patch and get_status do not count
+  max_time_minutes: 4.5    # wall-clock time inside the agent loop, per task
   max_turns: 60            # max LLM turns per task
