@@ -361,9 +361,16 @@ def build_zip(files: list[Path]) -> None:
 
 
 def main() -> int:
+    global SUBMISSION, OUTPUT
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check-only", action="store_true", help="validate without writing the zip")
+    parser.add_argument("--source", type=Path, default=SUBMISSION,
+                        help="submission folder to validate and zip (default: submission/)")
+    parser.add_argument("--out", type=Path, default=OUTPUT,
+                        help="zip file to write (default: dist/submission.zip)")
     args = parser.parse_args()
+    SUBMISSION = args.source.resolve()
+    OUTPUT = args.out.resolve()
 
     report, files = validate()
     for msg in report.warnings:
@@ -378,7 +385,7 @@ def main() -> int:
     if args.check_only:
         return 0
     build_zip(files)
-    print(f"Wrote {OUTPUT.relative_to(REPO).as_posix()} ({OUTPUT.stat().st_size:,} bytes):")
+    print(f"Wrote {OUTPUT} ({OUTPUT.stat().st_size:,} bytes):")
     for path in files:
         print(f"  {rel(path)}")
     return 0
