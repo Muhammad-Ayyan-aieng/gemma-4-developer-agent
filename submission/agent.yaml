@@ -1,38 +1,11 @@
-# Root agent: the developer that reads, edits, tests and submits a patch.
-# Schema source: HARNESS_README.md sections 2.2-2.4 (fields, !include, agent_tool)
-# and section 6 (built-in tool names).
-#
-# Verified against the official sample_submission/agent.yaml:
-# - !include paths are relative to the folder of the file containing them.
-# - config_path is relative to the submission root.
-# All agents must declare the same base model (single-model rule, section 3.2).
-#
-# skip_summarization is false: with true, a helper's answer ended the root
-# agent's turn and the harness had to re-prompt it ("Please continue your
-# work..."), costing a model call each time.
-
-name: developer_agent
+# Modified from Idris v24 by MUHAMMED IDRIS BIN YACOOB (Apache-2.0) by prvsiyan, 2026-11-10. Changes are listed in NOTICE.txt.
+name: swe_agent
 model: gemma-4-31b-it-qat-w4a16-ct
-description: >-
-  Software engineer agent that resolves issues in Python repositories,
-  verifies the change, and submits a patch.
 instruction: !include prompts/system.md
-
 tools:
   - run_command
   - read_file
   - edit_file
-  - write_file
   - get_status
   - submit_patch
-  - search_similar_code
-  - get_code_neighbors
-  - get_code_subgraph
-  - agent_tool:
-      config_path: sub_agents/code_analyzer.yaml
-      skip_summarization: false
-  - agent_tool:
-      config_path: sub_agents/test_analyzer.yaml
-      skip_summarization: false
-
 generate_content_config: !include configs/sampling.yaml
