@@ -20,6 +20,12 @@ No Python from this repository is executed by the harness.
 > | v4 | v3 + 4.5 minutes per task | 0.10 |
 > | v5 | 2 minutes and 20 tool calls per task, no helper agents | 0.05 |
 > | v6 | organizers' sample_submission as their notebook submits it (12B, 1 min, 10 calls) | 0.00 |
+> | v7 | exact resubmission of v4 (noise check) | 0.15 |
+>
+> The identical v4 agent scored 0.10 and then 0.15, so one public score moves
+> by about ±0.05 on its own. v2, v3 and v4 are therefore indistinguishable
+> (best estimate for v4: about 0.125). A change only counts as better when it
+> beats v4 by clearly more than 0.05, or wins on a larger local test.
 >
 > v5 rules out the idea that long per-task limits cost points by exhausting
 > the 12-hour total: halving the time halved the score. About 4 minutes per
