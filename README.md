@@ -51,6 +51,14 @@ No Python from this repository is executed by the harness.
 > | organizers' baseline (12B, 1 min, 10 calls) | 0/8 | 0 | 8 | 7 |
 > | v4, new tasks (seed 1) | 2/8 | 4 | 2 | 4 |
 >
+> **Gradable on Kaggle** (`notebooks/check_gradable_tasks.ipynb`, official fix
+> graded in Kaggle's Python 3.13 image): only 52 of 129 tasks. rich 39/48,
+> FastAPI 10/67, requests 3/13, httpx 0/1. FastAPI is 52% of all tasks but its
+> tests mostly fail to load here (newer Starlette, `on_startup`), and requests
+> needs a working `httpbin`. Local runs from v8 on pick only gradable tasks, per
+> repo in the full set's mix (16 tasks: 8 FastAPI, 6 rich, 2 requests). The
+> results in the table above include ungradable tasks and undercount.
+>
 > The organizers' baseline never made an edit within 1 minute, so our design is
 > clearly stronger. After v5, `submission/` was restored to the v4 state.
 >
