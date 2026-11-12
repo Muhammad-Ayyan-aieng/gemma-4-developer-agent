@@ -1,0 +1,6 @@
+# Modified from Idris v24 by MUHAMMED IDRIS BIN YACOOB (Apache-2.0) by prvsiyan, 2026-11-10. Changes are listed in NOTICE.txt.
+evaluation:
+  timeout_seconds: 60
+  max_tool_calls: 34
+  max_time_minutes: 8
+  max_turns: 80
