@@ -21,6 +21,12 @@ No Python from this repository is executed by the harness.
 > | v5 | 2 minutes and 20 tool calls per task, no helper agents | 0.05 |
 > | v6 | organizers' sample_submission as their notebook submits it (12B, 1 min, 10 calls) | 0.00 |
 > | v7 | exact resubmission of v4 (noise check) | 0.15 |
+> | v8 | new base: prvsiyan's public "reproduce, then reject a failing patch" bundle (from Idris v24, Apache-2.0): one agent, 5 tools, 8 min, 34 calls, 60 s commands, temperature 1.0, thinking 4096, fix for broken edit_file strings; plus our sync/async-twin and src-layout rules | pending |
+>
+> v8 switches base because that bundle's author measured it in paired local runs
+> (20 of 30 audited tasks against 16 for Idris v24) and it shows about 0.18
+> publicly. Our v4 is kept in `baselines/v4_ours/`, their exact files in
+> `baselines/prvsiyan_retry2/`, and their notebook in `baselines/reference_notebooks/`.
 >
 > The identical v4 agent scored 0.10 and then 0.15, so one public score moves
 > by about ±0.05 on its own. v2, v3 and v4 are therefore indistinguishable
@@ -68,11 +74,12 @@ No Python from this repository is executed by the harness.
 | Path | Purpose |
 |------|---------|
 | `submission/` | **Everything the harness receives.** Zipped as `submission.zip`. |
-| `submission/agent.yaml` | Root agent: model, tools, prompt, helper agents |
+| `submission/agent.yaml` | The single agent: model, tools, prompt |
 | `submission/eval_config.yaml` | Per-task budgets (time, tool calls, turns, command timeout) |
-| `submission/prompts/` | Instructions for the root agent and each helper agent |
-| `submission/configs/sampling.yaml` | Sampling and thinking settings shared by all agents |
-| `submission/sub_agents/` | Helper agents used as tools (`code_analyzer`, `test_analyzer`), with their own prompts and sampling copy (`!include` cannot use `../`) |
+| `submission/prompts/system.md` | The agent's instructions |
+| `submission/configs/sampling.yaml` | Sampling and thinking settings |
+| `submission/LICENSE.txt`, `NOTICE.txt` | Apache-2.0 licence and the list of changes from the base bundle |
+| `baselines/` | Earlier and reference agents (`v4_ours`, `prvsiyan_retry2`, `organizers_12b`), buildable with `--source` |
 | `submission/skills/` | ADK skills (`SKILL.md`), not wired in yet |
 | `scripts/build_submission.py` | Validates `submission/` and builds `dist/submission.zip` |
 | `src/` | Our local tooling (evaluation, metrics, utils). Never submitted. |
