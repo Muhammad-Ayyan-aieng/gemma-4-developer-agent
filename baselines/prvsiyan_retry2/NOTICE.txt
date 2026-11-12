@@ -1,0 +1,18 @@
+Bundle: reproduce first, with a check that rejects a failing patch, built on the 34-tool-calls bundle (zip sha256 3c224888...), which derives from the Idris v24 Gemma 4 agent.
+
+Base: agent v24 by MUHAMMED IDRIS BIN YACOOB, published under the Apache License 2.0
+(Kaggle dataset muhammedidris28/gemma4-agent-runs, agents/v24).
+
+Changes from the base carried over from the 34-tool-calls bundle (2026-11-06):
+- agent.yaml: write_file removed from tools.
+- eval_config.yaml: timeout_seconds 240 changed to 60, max_tool_calls 28 changed to 34.
+- prompts/system.md: budget line changed from 28 to 34 tool calls, backticks removed, a tool-call format
+  section and a failure-recovery section added, lines in the locate, edit and check sections reworded
+  (a colon added in section 2), later sections renumbered.
+
+Further changes in this bundle (2026-11-10):
+- prompts/system.md: a new section 3 asks for a failing reproduction script in /tmp before any edit; the edit section becomes section 4 with its deadline moved from tool call 12 to 16; later sections renumbered; the final section is a single command, run right after the edit, that runs the script and, when it fails, saves the diff to /tmp, reverts the repository and prints REJECTED, with at most two rejections. One sentence added to the opening.
+- agent.yaml, eval_config.yaml, configs/sampling.yaml: a one-line comment naming the base and this notice.
+
+Licensed under the Apache License 2.0, see LICENSE.txt.
+Scores reported for the base bundle belong to its author and are not claims for this bundle.
