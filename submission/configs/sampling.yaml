@@ -1,17 +1,8 @@
-# Generation settings for the root agent (loaded via !include).
-# KEEP IN SYNC with sub_agents/configs/sampling.yaml (the build script checks).
-#
-# Limits: HARNESS_README.md section 2.4. Thinking setup follows the README's
-# vLLM tip: use include_thoughts + thinking_budget, not thinking_level.
-# temperature/top_p match the official sample_submission.
-# thinking_budget is lowered from the sample's 4096 to 512. Local runs on
-# L4 x4 showed ~20 tokens/s: single thoughts of 1,500+ tokens took about a
-# minute each, and 5 of 8 tasks hit the 4-minute limit; every task that
-# finished in time was resolved.
-
-temperature: 0.2
+# Modified from Idris v24 by MUHAMMED IDRIS BIN YACOOB (Apache-2.0) by prvsiyan, 2026-11-10. Changes are listed in NOTICE.txt.
+temperature: 1.0
 top_p: 0.95
-max_output_tokens: 16384
+top_k: 64
+max_output_tokens: 8192
 thinking_config:
+  thinking_budget: 4096
   include_thoughts: true
-  thinking_budget: 512
