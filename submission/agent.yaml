@@ -1,11 +1,12 @@
-# Modified from Idris v24 by MUHAMMED IDRIS BIN YACOOB (Apache-2.0) by prvsiyan, 2026-11-10. Changes are listed in NOTICE.txt.
-name: swe_agent
+name: patchsmith
 model: gemma-4-31b-it-qat-w4a16-ct
+description: Repairs implementation with bounded navigation, native edits and reserved verification.
 instruction: !include prompts/system.md
 tools:
   - run_command
   - read_file
   - edit_file
+  - write_file
   - get_status
   - submit_patch
 generate_content_config: !include configs/sampling.yaml
