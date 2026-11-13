@@ -21,3 +21,6 @@ Further changes by Muhammad Ayyan (Muhammad-Ayyan-aieng), 2026-11-12, as v8 of g
 - prompts/system.md: section 2 gains one rule to look for a sync/async twin of the code and change every copy;
   section 3 gains one rule to put /workspace/src on sys.path in the reproduction script for src layouts.
 - No other file changed.
+
+Further change, 2026-11-13, as v9: eval_config.yaml max_time_minutes 8 changed to 5, and the budget line in
+prompts/system.md changed to match. v8 with 8 minutes went over the 12 hour limit on the scorer.
