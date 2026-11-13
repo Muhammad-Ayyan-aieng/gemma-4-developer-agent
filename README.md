@@ -21,7 +21,12 @@ No Python from this repository is executed by the harness.
 > | v5 | 2 minutes and 20 tool calls per task, no helper agents | 0.05 |
 > | v6 | organizers' sample_submission as their notebook submits it (12B, 1 min, 10 calls) | 0.00 |
 > | v7 | exact resubmission of v4 (noise check) | 0.15 |
-> | v8 | new base: prvsiyan's public "reproduce, then reject a failing patch" bundle (from Idris v24, Apache-2.0): one agent, 5 tools, 8 min, 34 calls, 60 s commands, temperature 1.0, thinking 4096, fix for broken edit_file strings; plus our sync/async-twin and src-layout rules | pending |
+> | v8 | new base: prvsiyan's public "reproduce, then reject a failing patch" bundle (from Idris v24, Apache-2.0): one agent, 5 tools, 8 min, 34 calls, 60 s commands, temperature 1.0, thinking 4096, fix for broken edit_file strings; plus our sync/async-twin and src-layout rules | Notebook Timeout (no score) |
+> | v9 | v8 with 5 minutes per task (prompt budget line changed to match) | pending |
+>
+> v8 went over the 12-hour total: 8 minutes per task with thinking 4096 and the
+> extra reproduce-and-check calls is too slow on the scorer. v4 at 4.5 minutes
+> finished, so v9 uses 5.
 >
 > v8 switches base because that bundle's author measured it in paired local runs
 > (20 of 30 audited tasks against 16 for Idris v24) and it shows about 0.18
