@@ -23,12 +23,18 @@ No Python from this repository is executed by the harness.
 > | v7 | exact resubmission of v4 (noise check) | 0.15 |
 > | v8 | new base: prvsiyan's public "reproduce, then reject a failing patch" bundle (from Idris v24, Apache-2.0): one agent, 5 tools, 8 min, 34 calls, 60 s commands, temperature 1.0, thinking 4096, fix for broken edit_file strings; plus our sync/async-twin and src-layout rules | Notebook Timeout (no score) |
 > | v9 | v8 with 5 minutes per task (prompt budget line changed to match) | built, not submitted |
-> | v10 | new base: Patchsmith V7 (public 0.22, Apache-2.0; 28 calls, temperature 0.2, strong stop-early rules) at 7 minutes, plus our issue checklist: sync/async twins, read the closest test, exact strings, edge cases (None/empty, defaults, sibling branches, rendered output), edit_file delimiter and recovery, submit once | pending |
+> | v10 | new base: Patchsmith V7 (public 0.22, Apache-2.0; 28 calls, temperature 0.2, strong stop-early rules) at 7 minutes, plus our issue checklist: sync/async twins, read the closest test, exact strings, edge cases (None/empty, defaults, sibling branches, rendered output), edit_file delimiter and recovery, submit once | 0.13 |
 >
 > Patchsmith's author reports very similar bundles scoring 0.17, 0.17, 0.13,
 > 0.15, 0.12 and 0.22, so its true level is about 0.16. It is used because it
 > finished within 12 hours at 8 minutes. v10 keeps a 1-minute margin for its
 > extra rules.
+>
+> v10 finished within the 12-hour limit and scored 0.13 (about 7–8 of 58).
+> That is inside Patchsmith's own range (0.12–0.22) and level with v4's
+> average (0.125), so it is neither clearly better nor clearly worse. The
+> next decision comes from the local test on gradable tasks, not from
+> another public submission.
 >
 > v8 went over the 12-hour total: 8 minutes per task with thinking 4096 and the
 > extra reproduce-and-check calls is too slow on the scorer. v4 at 4.5 minutes
