@@ -22,8 +22,8 @@ No Python from this repository is executed by the harness.
 > | v6 | organizers' sample_submission as their notebook submits it (12B, 1 min, 10 calls) | 0.00 |
 > | v7 | exact resubmission of v4 (noise check) | 0.15 |
 > | v8 | new base: prvsiyan's public "reproduce, then reject a failing patch" bundle (from Idris v24, Apache-2.0): one agent, 5 tools, 8 min, 34 calls, 60 s commands, temperature 1.0, thinking 4096, fix for broken edit_file strings; plus our sync/async-twin and src-layout rules | Notebook Timeout (no score) |
-> | v9 | v8 with 5 minutes per task (prompt budget line changed to match) | built, not submitted |
-> | v10 | new base: Patchsmith V7 (public 0.22, Apache-2.0; 28 calls, temperature 0.2, strong stop-early rules) at 7 minutes, plus our issue checklist: sync/async twins, read the closest test, exact strings, edge cases (None/empty, defaults, sibling branches, rendered output), edit_file delimiter and recovery, submit once | 0.13 |
+> | v9 | v8 with 5 minutes per task (prompt budget line changed to match) | 0.13 |
+> | v10 | new base: Patchsmith V7 (public 0.22, Apache-2.0; 28 calls, temperature 0.2, strong stop-early rules) at 7 minutes, plus our issue checklist: sync/async twins, read the closest test, exact strings, edge cases (None/empty, defaults, sibling branches, rendered output), edit_file delimiter and recovery, submit once | not submitted (tested locally only) |
 > | v11 | v10 + fixes for failures seen in the local v10 run: probes run as `timeout 20s python3 -` heredocs (no scratch files in the patch, no hanging probes), whole-function reads instead of tiny pages, submit after 5 minutes with an edit, best-guess fix instead of an empty patch (`baselines/v11_draft/`) | 0.15 |
 >
 > Patchsmith's author reports very similar bundles scoring 0.17, 0.17, 0.13,
@@ -31,11 +31,10 @@ No Python from this repository is executed by the harness.
 > finished within 12 hours at 8 minutes. v10 keeps a 1-minute margin for its
 > extra rules.
 >
-> v10 finished within the 12-hour limit and scored 0.13 (about 7–8 of 58).
-> That is inside Patchsmith's own range (0.12–0.22) and level with v4's
-> average (0.125), so it is neither clearly better nor clearly worse. The
-> next decision comes from the local test on gradable tasks, not from
-> another public submission.
+> The 0.13 submission on Kaggle is labelled v9, so it was the v9 zip; v10 was
+> never submitted, only tested locally (partial run, seed 2). v9 at 5 minutes
+> finished within the 12-hour limit. v11 (v10 plus fixes from that local run)
+> scored 0.15, level with the best v4 score; one score moves about ±0.05.
 >
 > v8 went over the 12-hour total: 8 minutes per task with thinking 4096 and the
 > extra reproduce-and-check calls is too slow on the scorer. v4 at 4.5 minutes
