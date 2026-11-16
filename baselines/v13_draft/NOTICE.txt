@@ -70,7 +70,8 @@ v12 change by Muhammad Ayyan, 2026-11-15, as v12 of gemma-4-developer-agent, on 
 v13 changes by Muhammad Ayyan, 2026-11-16, as v13 of gemma-4-developer-agent, on top of v12 above:
 - prompts/system.md: new section Know the repository, written from module maps generated from the
   task snapshots: where each kind of change lives in rich, FastAPI and requests, twin files, test
-  conventions and probe recipes, and the typical fix size measured on the 129 practice tasks.
+  conventions and probe recipes, and statistics measured on the 129 practice tasks (fix size, most
+  changed files, rich test file naming, FastAPI docs_src fixes).
 - prompts/system.md: print one function with inspect.getsource instead of grep and paging.
 - prompts/system.md: edits to test files are discarded before grading (official harness README).
 - agent.yaml, configs/sampling.yaml, eval_config.yaml: unchanged from v12.
