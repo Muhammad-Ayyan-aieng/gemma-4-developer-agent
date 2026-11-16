@@ -25,6 +25,7 @@ No Python from this repository is executed by the harness.
 > | v9 | v8 with 5 minutes per task (prompt budget line changed to match) | 0.13 |
 > | v10 | new base: Patchsmith V7 (public 0.22, Apache-2.0; 28 calls, temperature 0.2, strong stop-early rules) at 7 minutes, plus our issue checklist: sync/async twins, read the closest test, exact strings, edge cases (None/empty, defaults, sibling branches, rendered output), edit_file delimiter and recovery, submit once | not submitted (tested locally only) |
 > | v11 | v10 + fixes for failures seen in the local v10 run: probes run as `timeout 20s python3 -` heredocs (no scratch files in the patch, no hanging probes), whole-function reads instead of tiny pages, submit after 5 minutes with an edit, best-guess fix instead of an empty patch (`baselines/v11_draft/`) | 0.15 |
+> | v12 | v11 with thinking budget 2048 instead of 4096 (`baselines/v12_draft/`) | 0.17 |
 >
 > Patchsmith's author reports very similar bundles scoring 0.17, 0.17, 0.13,
 > 0.15, 0.12 and 0.22, so its true level is about 0.16. It is used because it
