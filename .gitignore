@@ -109,3 +109,7 @@ dist/
 
 # Raw downloads from Kaggle (organizers files, notebooks)
 sample data/
+
+# Competition-derived reference data (not for redistribution)
+data_maps/
+New folder/
