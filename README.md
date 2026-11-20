@@ -27,6 +27,7 @@ No Python from this repository is executed by the harness.
 > | v11 | v10 + fixes for failures seen in the local v10 run: probes run as `timeout 20s python3 -` heredocs (no scratch files in the patch, no hanging probes), whole-function reads instead of tiny pages, submit after 5 minutes with an edit, best-guess fix instead of an empty patch (`baselines/v11_draft/`) | 0.15 |
 > | v12 | v11 with thinking budget 2048 instead of 4096 (`baselines/v12_draft/`) | 0.17, repeat 0.17 |
 > | v13 | v12 + "Know the repository" playbooks from real fix statistics (`data_maps/`), jump to definition with inspect.getsource, do not edit tests (`baselines/v13_draft/`); prompt 1,073 → 1,572 words | 0.10 |
+> | v14 | v12 + one sentence: in rich the closest test file is tests/test_ plus the changed module name (45 of 48 practice tasks) (`baselines/v14_draft/`) | 0.17 |
 >
 > Patchsmith's author reports very similar bundles scoring 0.17, 0.17, 0.13,
 > 0.15, 0.12 and 0.22, so its true level is about 0.16. It is used because it
