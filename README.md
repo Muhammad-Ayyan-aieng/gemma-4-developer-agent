@@ -28,6 +28,8 @@ No Python from this repository is executed by the harness.
 > | v12 | v11 with thinking budget 2048 instead of 4096 (`baselines/v12_draft/`) | 0.17, repeat 0.17 |
 > | v13 | v12 + "Know the repository" playbooks from real fix statistics (`data_maps/`), jump to definition with inspect.getsource, do not edit tests (`baselines/v13_draft/`); prompt 1,073 → 1,572 words | 0.10 |
 > | v14 | v12 + one sentence: in rich the closest test file is tests/test_ plus the changed module name (45 of 48 practice tasks) (`baselines/v14_draft/`) | 0.17 |
+> | v15 | v14 with 8 minutes per task; prompt time checkpoints moved to 5 and 6 minutes (`baselines/v15_draft/`) | 0.18 (finished within 12 h) |
+> | v16 | v15 + the original issue pinned at the end of the prompt with the harness placeholder `{problem_description}`, so it survives history compaction (`baselines/v16_draft/`) | not yet submitted |
 >
 > Patchsmith's author reports very similar bundles scoring 0.17, 0.17, 0.13,
 > 0.15, 0.12 and 0.22, so its true level is about 0.16. It is used because it
