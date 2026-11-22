@@ -73,8 +73,15 @@ v14 change by Muhammad Ayyan, 2026-11-19, as v14 of gemma-4-developer-agent, on 
   name (true for 45 of 48 practice tasks).
 - All other files unchanged from v12.
 
-v16 change by Muhammad Ayyan, 2026-11-21, as v16 of gemma-4-developer-agent, on top of v14 above:
+v15 change by Muhammad Ayyan, 2026-11-20, as v15 of gemma-4-developer-agent, on top of v14 above:
+- eval_config.yaml: max_time_minutes 7 changed to 8. Patchsmith V7 finished within 12 hours at 8 minutes
+  with thinking 4096; v15 thinks at most 2048 per step, so each step is faster.
+- prompts/system.md: the two elapsed-time checkpoints move with the budget (four to five, five to six minutes).
+- agent.yaml, configs/sampling.yaml: unchanged.
+
+v16 change by Muhammad Ayyan, 2026-11-22, as v16 of gemma-4-developer-agent, on top of v15 above
+(v15 scored 0.18 and finished within 12 hours at 8 minutes):
 - prompts/system.md: the original issue is pinned at the end of the instruction through the
   harness session-state placeholder {problem_description} (HARNESS_README section 5.1), so the
   exact issue text survives history compaction at about 14,000 tokens.
-- All other files unchanged from v14 (7 minutes, 28 calls, thinking 2048).
+- All other files unchanged from v15 (8 minutes, 28 calls, thinking 2048).
