@@ -1,0 +1,94 @@
+exp021 candidate: unchanged Patchsmith runtime by Hanif Noer Rofiq.
+Source: https://www.kaggle.com/code/hanifnoerrofiq/patchsmith-gemma-4-developer-agent?scriptVersionId=367075459
+Kaggle Version7; source internal RELEASE E010/V6; Apache2.0 verified November12.
+Den Pugovkin: offline integration, archive comparison, release identity and reader utility.
+
+Historical owned CONTROL ancestry below; it does not describe the candidate runtime:
+Budget-Aware Coding Agent V10 — licensed public reference
+
+Author: Igor Zharov / flexonafft.
+Source: https://www.kaggle.com/code/flexonafft/gemma-4-budget-aware-coding-agent-v2?scriptVersionId=357955943
+Native Kaggle V10 badge observed on 2026-10-20: Public Score 0.22.
+License declared by the source page: Apache License 2.0.
+
+Upstream notebook credits Matterhorn3838's Gemma 4 SuperAgent, the official
+Google/Kaggle sample submission, and community investigations of graph tools.
+Antecedents include Wilmer E. Henao / verracodeguacas's budget-fit configuration.
+
+The four runtime files in this reference directory are unmodified UTF-8
+values extracted by AST literal inspection; the downloaded notebook was not
+executed. Source packaging and native scored version are recorded separately
+from any result of our reproduction or treatment.
+
+Our exp011 adds an independently written import-provenance paragraph to
+prompts/system.md. The complete upstream prompt follows unchanged. All three
+YAML files, base model, nine declarations, sampling and episode budgets remain
+byte-identical. The notebook, builder, audits and explanatory figures are our
+contributions. No upstream authors endorse this derivative.
+
+exp016 modification by Den Pugovkin (2026-10-29): remove three graph tool
+declarations already prohibited by the unchanged exp011 prompt. All other
+runtime bytes unchanged. Research: Dmitrii Gluzdov Public Agent Ideas V8 and
+prvsiyan Shape of Doubt V49. No external author endorses this work.
+
+Copyright 2026 Navya Devadiga. T8 Static submission runtime, version5.
+https://www.kaggle.com/code/navyadevadiga/gemma4-swe-agent-t8-static
+Released by its author under Apache License2.0, stated in markdown cell1.
+Four runtime file contents retained without modification.
+Source credits Google/Kaggle starter by Ryan Holbrook, the budget idea from
+Igor Zharov/flexonafft and Hanh Tran/honghanhhh.
+Our integration adds deterministic offline exports, exact role/hash checks,
+comparison with owned exp016, official schema checks and original analysis.
+No endorsement by the upstream author or unmeasured score is claimed.
+
+exp022: status-aware prompt-only recovery, following Hanif Noer Rofiq PatchsmithV9.
+Den Pugovkin: real official-code response fixtures and strict optional paired audit.
+All3YAML unchanged from exp021; previous notice describes historical baseline.
+
+Further changes by Muhammad Ayyan (Muhammad-Ayyan-aieng), 2026-11-13, as v10 of gemma-4-developer-agent,
+built on the Patchsmith V7 runtime above (exp021 control files):
+- eval_config.yaml: max_time_minutes 8 changed to 7, a safety margin for the 12 hour limit.
+- prompts/system.md: added rules for sync/async twins, reading the closest existing test, copying names and
+  messages exactly, an edge-case check (None/empty/zero, parameter defaults, sibling branches, exact rendered
+  output), the edit_file string delimiter and missing-parameter recovery, and calling submit_patch once.
+- agent.yaml, configs/sampling.yaml: unchanged.
+
+v11 changes by Muhammad Ayyan, 2026-11-14, as v11 of gemma-4-developer-agent, on top of v10 above.
+They target failures seen in our local run of v10 (16 tasks, seed 2):
+- prompts/system.md: write_file on /tmp always fails and scratch files in /workspace pollute the patch,
+  so every probe runs as timeout 20s python3 - with a heredoc, and stray scratch files are removed before submit.
+- prompts/system.md: when a read stops mid-function, read the whole rest at once (no repeated small pages).
+- prompts/system.md: after five minutes with an edit in place, one focused check then submit; for a vague
+  issue, make the most likely implementation change instead of an empty patch.
+- agent.yaml, configs/sampling.yaml, eval_config.yaml: unchanged from v10.
+
+v12 change by Muhammad Ayyan, 2026-11-15, as v12 of gemma-4-developer-agent, on top of v11 above:
+- configs/sampling.yaml: thinking_budget 4096 changed to 2048. In our local v10 run single thinking
+  steps took 1 to 2 minutes and caused timeouts after a correct edit (rich_4006, fastapi_14962).
+- All other files unchanged from v11.
+
+v14 change by Muhammad Ayyan, 2026-11-19, as v14 of gemma-4-developer-agent, on top of v12 above
+(v13 was set aside after scoring 0.10):
+- prompts/system.md: one sentence: in rich the closest test file is tests/test_ plus the changed module
+  name (true for 45 of 48 practice tasks).
+- All other files unchanged from v12.
+
+v15 change by Muhammad Ayyan, 2026-11-20, as v15 of gemma-4-developer-agent, on top of v14 above:
+- eval_config.yaml: max_time_minutes 7 changed to 8. Patchsmith V7 finished within 12 hours at 8 minutes
+  with thinking 4096; v15 thinks at most 2048 per step, so each step is faster.
+- prompts/system.md: the two elapsed-time checkpoints move with the budget (four to five, five to six minutes).
+- agent.yaml, configs/sampling.yaml: unchanged.
+
+v17 change by Muhammad Ayyan, 2026-11-23, as v17 of gemma-4-developer-agent, on top of v15 above
+(v15 0.18, v16 = v15 + issue pin 0.17, inside noise, so the pin is not carried forward):
+- eval_config.yaml: max_tool_calls 28 changed to 40. In a public ablation (discussion 746250)
+  the call budget was the largest measured lever; the 8-minute cap is unchanged, so the
+  worst-case total time is the same as v15.
+- All other files unchanged from v15.
+
+v18 change by Muhammad Ayyan, 2026-11-23, as v18 of gemma-4-developer-agent, on top of v17 above
+(a deliberate combined step, because few submissions remain):
+- eval_config.yaml: timeout_seconds 60 changed to 30, so a hanging probe costs 30 s, not 60 s
+  (local log: three hung probes cost v14 three minutes on rich_4006).
+- prompts/system.md: the v16 issue pin ({problem_description} at the end of the prompt).
+- 40 tool calls and 8 minutes as v17; sampling unchanged.
