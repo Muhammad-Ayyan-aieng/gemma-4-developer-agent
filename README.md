@@ -33,7 +33,8 @@ No Python from this repository is executed by the harness.
 > | v17 | v15 with 40 tool calls instead of 28, same 8 minutes (`baselines/v17_draft/`) | not yet submitted |
 > | v18 | v17 + 30 s per command instead of 60 + the v16 issue pin: a deliberate combined step with few submissions left (`baselines/v18_draft/`) | Notebook Timeout (no score): with 40 calls, tasks that used to stop at 28 calls ran to 8 minutes |
 > | v19 | v15 + one sentence: most FastAPI fixes land in four files, and documented examples may need the matching `docs_src` file (`baselines/v19_draft/`) | 0.15 |
-> | v20 | v15 with 40 tool calls and 7 minutes (time checkpoints as v14); check its running time against v15 locally before submitting (`baselines/v20_draft/`) | not yet submitted |
+> | v20 | v15 with 40 tool calls and 7 minutes (time checkpoints as v14); check its running time against v15 locally before submitting (`baselines/v20_draft/`) | local, 7 tasks: same resolved as v15 (1), 0.87x the time; extra calls went to paging through huge FastAPI files |
+> | v21 | v15 with 30 s per command instead of 60: hung probes and test runs cost the full 60 s, and the agent often skips the prompt's `timeout 20s` (`baselines/v21_draft/`) | not yet submitted |
 >
 > Patchsmith's author reports very similar bundles scoring 0.17, 0.17, 0.13,
 > 0.15, 0.12 and 0.22, so its true level is about 0.16. It is used because it
