@@ -80,10 +80,11 @@ v15 change by Muhammad Ayyan, 2026-11-20, as v15 of gemma-4-developer-agent, on 
 - agent.yaml, configs/sampling.yaml: unchanged.
 
 v22 change by Muhammad Ayyan, 2026-11-28, as v22 of gemma-4-developer-agent, on top of v15 above:
-- agent.yaml: adapter: main_lora. The adapter in adapters/main_lora is an edit-only LoRA (rank 16,
-  layers 30-59, q_proj/o_proj/down_proj) trained with notebooks/train_lora.ipynb, which uses Ayush Barai's
-  public recipe (https://www.kaggle.com/code/ayush04barai/lora-step-2). Training data: Dmitrii Gluzdov,
-  Gemma 4 Serving and LoRA Verification Kit (CC BY 4.0), derived from Nebius SWE-rebench and SWE-rebench
-  OpenHands trajectories (CC BY 4.0) and Qwen3-Coder-480B outputs (Apache 2.0); its authors state none of
-  the tasks is a competition task. The adapter weights are added at build time and are not in git.
+- agent.yaml: adapter: main_lora. The adapter in adapters/main_lora is the output of Ayush Barai's public
+  Kaggle notebook ayush04barai/lora-step-2 (run of 2026-11-27; notebook released under Apache 2.0), used
+  unchanged: an edit-only LoRA (rank 16, alpha 16, layers 30-59, q_proj/o_proj/down_proj) trained on 52
+  edit calls for 54 updates. Training data: Dmitrii Gluzdov, Gemma 4 Serving and LoRA Verification Kit
+  (CC BY 4.0), derived from Nebius SWE-rebench and SWE-rebench OpenHands trajectories (CC BY 4.0) and
+  Qwen3-Coder-480B outputs (Apache 2.0); its authors state none of the tasks is a competition task.
+  The adapter weights are added at build time and are not in git.
 - All other files unchanged from v15 (8 minutes, 28 calls, 60 s commands, thinking 2048).
