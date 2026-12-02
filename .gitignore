@@ -113,3 +113,7 @@ sample data/
 # Competition-derived reference data (not for redistribution)
 data_maps/
 New folder/
+
+# Third-party material kept locally only (public on Kaggle; linked from the README instead)
+baselines/organizers_12b/
+baselines/reference_notebooks/
