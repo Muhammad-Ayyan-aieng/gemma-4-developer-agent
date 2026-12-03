@@ -13,6 +13,7 @@ change.
 | Task | fix real bugs in real Python projects (FastAPI, rich, requests) automatically |
 | Model | Google's open model Gemma 4, 31 billion parameters, 4-bit, on 4 GPUs |
 | Result | 0.08 → **0.20** public score; best agent averages **0.19** (about 11 of 58 tasks) |
+| Final (private) | **0.15**, rank 2,476 in a large tie; prize places scored 0.22–0.34; no prize |
 | Versions | 22, each changing one thing |
 | Main finding | the same agent scores ±0.05 differently from run to run, so most "improvements" are noise unless measured carefully |
 
@@ -235,7 +236,11 @@ Pick the line that fits:
 0.19 over two identical runs · 52 of 129 tasks gradable · right file in 10 of
 12, wrong fix in 6 of 12 · 52 → 725 LoRA training examples.
 
-**Things not to claim:** a final rank or prize (not known when this was
-written), that the LoRA improved anything (it was never scored), or that the
-whole agent design was original (it builds on public Apache-2.0 bundles, which
-are credited).
+**Final result, said honestly:** "On the hidden private tasks my agent scored
+0.15, in a large tie around rank 2,500. The public scores did not carry over:
+my best public run (0.20) was my worst private run (0.10). That taught me that
+only a genuinely better method survives, like the winner's 0.34."
+
+**Things not to claim:** a prize or a top ranking, that the LoRA improved
+anything (it was never scored), or that the whole agent design was original
+(it builds on public Apache-2.0 bundles, which are credited).
