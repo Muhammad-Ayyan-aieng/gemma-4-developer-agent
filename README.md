@@ -15,9 +15,10 @@ fine-tuning attempt.
 
 | | |
 |---|---|
+| **Final result (private leaderboard)** | **0.15**, rank 2,476 (a large tie at 0.15; prize places scored 0.22–0.34) |
 | **Best public score** | **0.20** (v15; repeat runs 0.18 and 0.20, mean 0.19 ≈ 11 of 58 public tasks) |
 | **Starting point** | 0.08 (v1) |
-| **Final picks** | two independent runs of v15 |
+| **Final picks** | two independent runs of v15 (private 0.15 and 0.10) |
 | **Model** | `gemma-4-31b-it-qat-w4a16-ct` (4-bit, served by vLLM on 4× NVIDIA L4) |
 | **Limits** | one model, no internet, 12 hours total for all 129 tasks |
 
@@ -163,7 +164,27 @@ history.
 | v19 | v15 + one sentence on FastAPI file locations | 0.15 |
 | v20 | v15 with 40 calls and 7 min | 0.15 |
 | v21 | v15 with 30 s per command | 0.17 |
-| v22 | v15 + LoRA adapter | built, not submitted ([section 6](#6-lora-fine-tuning-attempt-v22)) |
+| v22 | v15 + LoRA adapter | submitted on the last day, did not finish before the deadline ([section 6](#6-lora-fine-tuning-attempt-v22)) |
+
+**Final private leaderboard.** After the deadline Kaggle scored every
+submission on the hidden private tasks (about 71). For the versions closest to
+v15:
+
+| Version | Public | Private |
+|---|---|---|
+| v12 repeat | 0.17 | **0.18** (best private) |
+| v21 | 0.17 | 0.17 |
+| v15 | 0.18 | 0.15 (final pick, counted) |
+| v19 | 0.15 | 0.15 |
+| v14 | 0.17 | 0.12 |
+| v16 | 0.17 | 0.12 |
+| v15 repeat | **0.20** (best public) | **0.10** (final pick) |
+
+The best public run was the worst private run, and two identical v15 runs
+scored 0.15 and 0.10. Across these versions the private average is about 0.14
+against 0.17 public. On the private board only the winner (0.34, also first on
+public) stood clearly apart; 2nd–4th scored 0.22, many teams moved by thousands
+of places, and the public 0.24 group dropped out of the top 8.
 
 Selected local results:
 
@@ -177,7 +198,10 @@ Selected local results:
 ## 5. What we learned
 
 1. **Noise dominates single scores.** The same agent scored 0.10 and 0.15
-   (v4/v7), and 0.18 and 0.20 (v15). Public community data shows a standard
+   (v4/v7), and 0.18 and 0.20 (v15) on public; on private the two v15 runs
+   scored 0.15 and 0.10, and the best public run was the worst private one.
+   Only a genuinely different method survives the private board; small
+   changes to the same agent do not. Public community data shows a standard
    deviation of about 1.6 tasks per run. From v12 to v21, versions sit between
    9 and 12 solved tasks: most prompt tweaks are inside the noise. Final picks
    should be chosen by the **mean** of repeated runs.
@@ -227,8 +251,10 @@ Findings:
   successful edits almost perfectly, so this data teaches it little. A real
   gain would likely need trajectories from a stronger model, or preference
   data built from failed runs.
-- Our own training run on Kaggle did not complete before the deadline, and v22
-  was never submitted. **No score effect of LoRA was measured.**
+- Our own training run did not complete in time. On the last day we submitted
+  v22 with Ayush Barai's published adapter, used unchanged; that run did not
+  finish before the deadline and has no score. **No score effect of LoRA was
+  measured.**
 
 ## 7. Repository layout
 
@@ -285,6 +311,9 @@ To build a specific version, copy its folder from `baselines/` into
   - a stronger self-check before submitting (run the closest existing tests, re-read the issue against the diff)
   - two candidate patches compared against each other
   - fine-tuning on a stronger model's trajectories
+- **A different method, not more tuning.** The private board showed that
+  versions of the same agent are indistinguishable once luck is removed. The
+  winner's posted solution is the place to learn what a real step up looks like.
 - **Small-model and paper tracks.** The competition also had a $10k
   small-model prize (E2B/E4B) and a $35k paper track; this project focused on
   the main leaderboard only.
