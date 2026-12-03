@@ -15,7 +15,7 @@ fine-tuning attempt.
 
 | | |
 |---|---|
-| **Final result (private leaderboard)** | **0.15**, rank 2,476 (a large tie at 0.15; prize places scored 0.22–0.34) |
+| **Final result (private leaderboard)** | **0.15**, rank 2,476, preliminary until Kaggle verifies results (a large tie at 0.15; real agents in the prize places scored 0.22) |
 | **Best public score** | **0.20** (v15; repeat runs 0.18 and 0.20, mean 0.19 ≈ 11 of 58 public tasks) |
 | **Starting point** | 0.08 (v1) |
 | **Final picks** | two independent runs of v15 (private 0.15 and 0.10) |
@@ -182,9 +182,13 @@ v15:
 
 The best public run was the worst private run, and two identical v15 runs
 scored 0.15 and 0.10. Across these versions the private average is about 0.14
-against 0.17 public. On the private board only the winner (0.34, also first on
-public) stood clearly apart; 2nd–4th scored 0.22, many teams moved by thousands
-of places, and the public 0.24 group dropped out of the top 8.
+against 0.17 public. On the private board 2nd–4th scored 0.22, many teams
+moved by thousands of places, and the public 0.24 group dropped out of the top
+8. The preliminary winner (0.34) did not use a better agent: according to the
+team's own write-up and replies, its final submission made the hidden tests
+pass without fixing the bugs, which raised the question of whether it counts
+under the rules (the leaderboard is preliminary until Kaggle verifies it).
+Among real agents, nobody stood clearly apart from the 0.15–0.22 band.
 
 Selected local results:
 
@@ -200,8 +204,8 @@ Selected local results:
 1. **Noise dominates single scores.** The same agent scored 0.10 and 0.15
    (v4/v7), and 0.18 and 0.20 (v15) on public; on private the two v15 runs
    scored 0.15 and 0.10, and the best public run was the worst private one.
-   Only a genuinely different method survives the private board; small
-   changes to the same agent do not. Public community data shows a standard
+   Small changes to the same agent cannot be told apart once luck is removed,
+   and no real agent in the competition clearly escaped that band. Public community data shows a standard
    deviation of about 1.6 tasks per run. From v12 to v21, versions sit between
    9 and 12 solved tasks: most prompt tweaks are inside the noise. Final picks
    should be chosen by the **mean** of repeated runs.
@@ -312,8 +316,11 @@ To build a specific version, copy its folder from `baselines/` into
   - two candidate patches compared against each other
   - fine-tuning on a stronger model's trajectories
 - **A different method, not more tuning.** The private board showed that
-  versions of the same agent are indistinguishable once luck is removed. The
-  winner's posted solution is the place to learn what a real step up looks like.
+  versions of the same agent are indistinguishable once luck is removed.
+- **Benchmark integrity.** The preliminary winning entry passed hidden tests
+  without fixing bugs. A grader that a patch can satisfy without a real fix
+  measures the wrong thing; the right response to finding such a gap is to
+  report it to the organizers.
 - **Small-model and paper tracks.** The competition also had a $10k
   small-model prize (E2B/E4B) and a $35k paper track; this project focused on
   the main leaderboard only.
